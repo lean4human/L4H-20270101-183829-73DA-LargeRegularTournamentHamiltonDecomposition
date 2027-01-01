@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sufficiently large order",
+      "id": "threshold",
+      "lean_fragment": "∃ N : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "order $ n $",
+      "id": "size",
+      "lean_fragment": "N ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "regular tournament",
+      "id": "regular",
+      "lean_fragment": "(Finset.univ.filter (A v)).card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(n-1)/2",
+      "id": "number",
+      "lean_fragment": "let d := (n - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hamilton directed cycles",
+      "id": "cycles",
+      "lean_fragment": "∃ h : Fin d → (Fin n ≃ V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "directed cycles",
+      "id": "arcs",
+      "lean_fragment": "A (h i j) (h i (finRotate n j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decomposed",
+      "id": "exact",
+      "lean_fragment": "∀ u v, A u v → ∃! p : Fin d × Fin n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f2d998229d12cb14e936595e3b82cc52a4e83d2e",
+  "reading": {
+    "en": {
+      "contribution": "The theorem covers all large orders with the number of cycles growing with the order.",
+      "credit": "Daniela Kühn and Deryk Osthus proved the large-order case of Kelly’s conjecture.",
+      "motivation": "When does a regular tournament split into directed tours through all its vertices?",
+      "statement": "There is a natural number $N$ such that for every regular tournament on $n\\ge N$ vertices, its arcs partition into $(n-1)/2$ directed Hamiltonian cycles.",
+      "title": "Hamilton decompositions of large regular tournaments"
+    },
+    "zh": {
+      "contribution": "定理覆盖所有充分大的顶点数，圈的数目随顶点数一起增长。",
+      "credit": "Daniela Kühn 和 Deryk Osthus 证明了 Kelly 猜想在顶点数充分大时成立。",
+      "motivation": "正则竞赛图的弧在什么条件下可以恰好分成若干个遍历全部顶点的有向圈？",
+      "statement": "存在自然数 $N$，使得每张有 $n\\ge N$ 个顶点的正则竞赛图都能将全部弧分成 $(n-1)/2$ 个有向哈密顿圈。",
+      "title": "充分大的正则竞赛图的哈密顿分解"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-183829-73DA-LargeRegularTournamentHamiltonDecomposition",
+  "review_scope": {
+    "boundary_cases": "The threshold may exclude the one-vertex graph. Regularity forces odd order for nonempty tournaments.",
+    "correspondence": {
+      "conclusion": "Every arc occurs exactly once among the successive pairs, including the wraparound pair.",
+      "correspondence": "Each bijection visits all vertices exactly once. Unique incidence of each arc is imposed on the cycle index and its position together.",
+      "definitions": "The number of cycles is the common degree. Each cycle is represented by one cyclic ordering.",
+      "hypotheses": "Each vertex has equal indegree and outdegree. The threshold precedes the choice of tournament.",
+      "reviewer": "site-review-FLnjSHR-diof2G7qujnEnlpMlJGupC7hDLYUZKPAXuI",
+      "scope": "This is the tournament consequence of Theorem 1.1. It does not assert the unrestricted Kelly conjecture.",
+      "source_statement": "There is a natural number $N$ such that for every regular tournament on $n\\ge N$ vertices, its arcs partition into $(n-1)/2$ directed Hamiltonian cycles."
+    },
+    "dependencies": "Finite sets, finite cardinality, bijections and cyclic rotation.",
+    "domains": "Finite regular tournaments above a single size threshold.",
+    "nonvacuity": "Cyclic tournaments exist for every positive odd order.",
+    "preparer": "site-publication-f2d998229d12cb14e936595e3b82cc52a4e83d2e",
+    "reviewer": "site-review-FLnjSHR-diof2G7qujnEnlpMlJGupC7hDLYUZKPAXuI",
+    "source_sha256": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1",
+    "target_digest": "767c4e1888f0fa355a6e6140d9d54fd1fb22bdbb00b940809bc3b75098c723b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniela Kühn",
+      "Deryk Osthus"
+    ],
+    "locator": "Open Problem Garden 47651, first discussion paragraph, the large-order theorem cited as KO",
+    "path": "README.md",
+    "prior_credit": "Daniela Kühn and Deryk Osthus proved the large-order case of Kelly’s conjecture.",
+    "revision": "f2d998229d12cb14e936595e3b82cc52a4e83d2e",
+    "sha256": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1"
+  },
+  "source_digest": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1",
+  "sources": {
+    "README.md": {
+      "sha256": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℕ,\n    ∀ (V : Type) [Fintype V] (A : V → V → Prop) [DecidableRel A],\n    let n := Fintype.card V\n    let d := (n - 1) / 2\n    N ≤ n →\n    (∀ v, ¬ A v v) →\n    (∀ u v, u ≠ v → (A u v ↔ ¬ A v u)) →\n    (∀ v, (Finset.univ.filter (A v)).card = d ∧\n      (Finset.univ.filter (fun u => A u v)).card = d) →\n    ∃ h : Fin d → (Fin n ≃ V),\n      (∀ i j, A (h i j) (h i (finRotate n j))) ∧\n      ∀ u v, A u v → ∃! p : Fin d × Fin n,\n        h p.1 p.2 = u ∧ h p.1 (finRotate n p.2) = v\n",
+    "state": "preparing",
+    "target_digest": "767c4e1888f0fa355a6e6140d9d54fd1fb22bdbb00b940809bc3b75098c723b6"
+  },
+  "target_id": "proposition"
+}
