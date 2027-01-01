@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-183829-73DA-LargeRegularTournamentHamiltonDecomposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "767c4e1888f0fa355a6e6140d9d54fd1fb22bdbb00b940809bc3b75098c723b6",
+      "source": {
+        "revision": "f2d998229d12cb14e936595e3b82cc52a4e83d2e",
+        "path": "README.md",
+        "sha256": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1",
+        "authors": [
+          "Daniela Kühn",
+          "Deryk Osthus"
+        ],
+        "locator": "Open Problem Garden 47651, first discussion paragraph, the large-order theorem cited as KO",
+        "prior_credit": "Daniela Kühn and Deryk Osthus proved the large-order case of Kelly’s conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a natural number $N$ such that for every regular tournament on $n\\ge N$ vertices, its arcs partition into $(n-1)/2$ directed Hamiltonian cycles.",
+          "title": "Hamilton decompositions of large regular tournaments",
+          "value": "The theorem covers all large orders with the number of cycles growing with the order."
+        },
+        "zh": {
+          "statement": "存在自然数 $N$，使得每张有 $n\\ge N$ 个顶点的正则竞赛图都能将全部弧分成 $(n-1)/2$ 个有向哈密顿圈。",
+          "title": "充分大的正则竞赛图的哈密顿分解",
+          "value": "定理覆盖所有充分大的顶点数，圈的数目随顶点数一起增长。"
+        }
+      }
+    }
+  }
 }
