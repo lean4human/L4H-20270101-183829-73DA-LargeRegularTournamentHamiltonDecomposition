@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order at the threshold is included, and a larger threshold remains valid.",
+      "clause": "threshold",
+      "conclusion": "The hypothesis only applies at sizes at least the one chosen threshold.",
+      "definitions": "One constant controls all finite regular tournaments appearing in the statement.",
+      "dependencies": "The supporting result is the tournament consequence of Theorem 1.1 of the cited paper.",
+      "hypotheses": "No claimed numerical constant is built into the target or the cited consequence.",
+      "nonvacuity": "Odd cyclic regular tournaments exist at arbitrarily large orders, so the range is nonempty.",
+      "quantifiers": "The existential threshold N precedes the quantifiers over the vertex type and arc relation.",
+      "scope_and_credit": "The threshold comes from the written large-order theorem credited to Kühn and Osthus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order below the threshold may be ignored by this particular statement.",
+      "clause": "size",
+      "conclusion": "The conclusion is required on every regular tournament within the specified size range.",
+      "definitions": "The size condition uses N≤n, matching the inclusive inequality of Theorem 1.1.",
+      "dependencies": "No extra relation between N and the chosen representation of the finite vertex type is used.",
+      "hypotheses": "The order restriction is in addition to exact regularity and tournament axioms.",
+      "nonvacuity": "The cyclic odd-order tournaments provide members of the range beyond every threshold.",
+      "quantifiers": "After choosing the threshold, n is the cardinality of the finite type V under study.",
+      "scope_and_credit": "The order hypothesis is the stated large-order specialization in the cited theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even positive order cannot satisfy the two required counts under the tournament axioms.",
+      "clause": "regular",
+      "conclusion": "For a nonempty regular tournament the common degree is the stated quotient.",
+      "definitions": "The two filtered finite sets enumerate the exact incoming and outgoing arcs.",
+      "dependencies": "The decision instance permits filtering and adds no restriction on finite tournaments in classical mathematics.",
+      "hypotheses": "Looplessness and the single-arc condition make the two degree counts sum to n−1.",
+      "nonvacuity": "The cyclic regular tournament on five vertices has both degrees equal to two.",
+      "quantifiers": "Every vertex is required to have the prescribed indegree and outdegree.",
+      "scope_and_credit": "Regularity is the hypothesis in the large-order Kelly result by Kühn and Osthus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the count is zero and the arc set is empty.",
+      "clause": "number",
+      "conclusion": "Each cycle uses one outgoing arc at every vertex so a decomposition must have d cycles.",
+      "definitions": "Natural subtraction and division give the mathematical count on all relevant odd orders.",
+      "dependencies": "The count is linked to exact arc coverage rather than an extra assertion of minimality.",
+      "hypotheses": "Regularity supplies the same number as each vertex indegree and outdegree.",
+      "nonvacuity": "At n=5 the two cycles use all ten tournament arcs.",
+      "quantifiers": "The family of cycles is indexed by all labels in Fin d for d=(n−1)/2.",
+      "scope_and_credit": "The number is printed in the original discussion of Kelly’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last cyclic position is connected back to the first rather than simply terminating.",
+      "clause": "cycles",
+      "conclusion": "The arc-presence condition makes that cyclic order a directed Hamiltonian cycle.",
+      "definitions": "The cyclic permutation finRotate supplies the successor of the enumerated vertex.",
+      "dependencies": "The cycle witness uses the existing Lean cyclic index permutation and no existence axiom.",
+      "hypotheses": "An equivalence forces all positions distinct and covers every original vertex.",
+      "nonvacuity": "The sequences 0,1,2,3,4 and 0,2,4,1,3 realize this encoding for the cyclic example.",
+      "quantifiers": "For each factor an equivalence enumerates every vertex by a cyclic index.",
+      "scope_and_credit": "This corresponds to the Hamilton directed cycles in the stated theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor is taken cyclically at the final position as well as at interior positions.",
+      "clause": "arcs",
+      "conclusion": "Every selected directed step is therefore an actual tournament arc.",
+      "definitions": "The source vertex is at that position and the endpoint is at its cyclic successor.",
+      "dependencies": "The adjacency check is independent of the later inverse coverage requirement.",
+      "hypotheses": "Looplessness and regularity are imposed on the original relation before any cycles are chosen.",
+      "nonvacuity": "All five steps of each of the two cyclic-example orders are among its ten directed arcs.",
+      "quantifiers": "Each index position of each selected cycle is checked against the original arc relation.",
+      "scope_and_credit": "The selected edges correspond to the directed cycles in the large-order theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of a nonarc imposes no inverse witness requirement and it cannot be a selected step.",
+      "clause": "exact",
+      "conclusion": "The unique witness enforces both full coverage and disjointness across factors.",
+      "definitions": "The unique existential witness compares both ordered endpoints with the cyclic step.",
+      "dependencies": "An arc in two distinct cycles would produce two different witnesses and violate uniqueness.",
+      "hypotheses": "The independent arc-presence clause excludes stray nonexistent steps in the output.",
+      "nonvacuity": "The two five-vertex cycles have disjoint sets of five arcs and cover the ten arcs exactly.",
+      "quantifiers": "Every existing ordered arc has exactly one pair of factor and position indices representing it.",
+      "scope_and_credit": "This is the original decomposition claim, not a claim of mere Hamilton-cycle existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d71825758e864ea47088110225746ae95f76f4e0883f9c5bed1c825e76c3dad5",
+  "repository": "lean4human/L4H-20270101-183829-73DA-LargeRegularTournamentHamiltonDecomposition",
+  "reviewer_operation": "site-review-FLnjSHR-diof2G7qujnEnlpMlJGupC7hDLYUZKPAXuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kühn and Osthus Theorem 1.1 expressly gives a Hamilton decomposition of every large regular tournament, with the proof at Section 13. Fixed cyclic orders with one occurrence of every arc encode precisely this statement. The following findings check the quantifiers, domain, exact hypotheses, conclusion, boundary behavior and attribution of this frozen statement.",
+  "source_digest": "249bd1cd00dd3276f77a58c76943b7e937fe797b2c252a33e438d738a5a2fef1",
+  "target_id": "proposition"
+}
